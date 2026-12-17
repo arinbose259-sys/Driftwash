@@ -1,0 +1,15 @@
+{
+  "name": "driftwatch",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": ["shared", "server", "client"],
+  "scripts": {
+    "db:migrate": "npm run migrate -w server",
+    "dev:server": "npm run dev -w server",
+    "dev:client": "npm run dev -w client",
+    "build": "npm run build -w shared && npm run build -w server && npm run build -w client",
+    "start": "npm run start -w server",
+    "typecheck": "tsc -p shared && tsc -p server --noEmit && tsc -p client --noEmit",
+    "test": "npm run test -w server"
+  }
+}

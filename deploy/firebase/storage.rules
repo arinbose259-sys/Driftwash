@@ -1,0 +1,9 @@
+rules_version = '2';
+// Driftwatch does not use Cloud Storage. Deny all client access.
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}
